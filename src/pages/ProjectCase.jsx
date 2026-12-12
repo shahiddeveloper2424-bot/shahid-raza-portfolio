@@ -11,7 +11,10 @@ const META_DESC = {
   'shahid-fashion-store':
     'Shahid Fashion Store — a full-stack Pakistani fashion e-commerce platform: React storefront, 14-section admin panel, Express + MongoDB orders engine and Cloudinary imagery. Case study by Shahid Raza.',
   'ai-personal-agent': 'AI Personal Agent case study — a working project in development by Shahid Raza: an AI assistant for coding help, building and debugging web projects, research and scheduled tasks, with honestly labelled working, in-development and planned capabilities.',
-  educore: 'EduCore case study — a school management system in development by Shahid Raza. Honest project status; full details are published as they are verified.',
+  educore: 'EduCore case study — a live school management system by Shahid Raza: five role panels, notice-board login, dashboard with fee and attendance graphs, full Urdu RTL and slow-internet progressive loading.',
+  'darzi-pro': 'Darzi Pro case study — an all-Urdu Android app for tailors by Shahid Raza: naap, bookings, WhatsApp parchis, hisaab, Drive backup and white-label shop builds, with a live web demo.',
+  bizflow: 'BizFlow case study — a live shopping-bag inventory, POS billing and khata system by Shahid Raza, deployed on Vercel with a labelled demo store.',
+  'bag-khata': 'Bag Khata case study — an Urdu khata Android app for a bag shop by Shahid Raza: party ledgers, multi-item sales and WhatsApp parchis.',
   'authentication-session-security': 'Authentication & Session Security case study — bcrypt hashing, login throttling, JWT sessions, server-side role-based access control and safe password recovery, implemented in PRINTORA by Shahid Raza.',
   taskflow: 'TaskFlow case study — a working to-do list demo built into this portfolio with React and localStorage: add, edit, complete, delete and filter tasks, by Shahid Raza.',
   'learnflow-ai': 'LearnFlow AI case study — an AI learning app that turns YouTube videos into summaries, study notes and quizzes in 13 languages. In development, not deployed.',
@@ -37,8 +40,8 @@ export default function ProjectCase({ slug }) {
     document.title = `${project.title} — Case Study · Shahid Raza`
     setMetaDescription(META_DESC[project.slug] || META_DESC.printora)
     return () => {
-      document.title = 'Shahid Raza — Software Developer | Web Applications & MERN Stack'
-      setMetaDescription('Shahid Raza is a software developer building business websites, e-commerce stores, custom web applications and admin systems with React, JavaScript, Node.js and MongoDB.')
+      document.title = 'Shahid Raza — Full-Stack Developer | React, MERN & Android'
+      setMetaDescription('Shahid Raza is a full-stack developer building live web systems, e-commerce stores and Urdu-first Android apps with React, JavaScript, Node.js, MongoDB and Java.')
     }
   }, [project])
 
@@ -54,7 +57,7 @@ export default function ProjectCase({ slug }) {
     sections.push({ id: 'outcomes', title: 'Outcomes' }, { id: 'technology', title: 'Technology' })
   }
   const num = (id) => sections.findIndex((s) => s.id === id) + 1
-  const live = ['Live preview', 'Live', 'Live Project'].includes(project.status)
+  const live = Boolean(project.links.live)
 
   return (
     <article>
@@ -82,8 +85,8 @@ export default function ProjectCase({ slug }) {
               {project.edition && (
                 <p className="mt-7"><span className="rounded-[2px] border border-accent/50 px-4 py-2 font-mono text-[11px] uppercase tracking-widest2 text-accent">{project.edition}</span></p>
               )}
-              {!project.links.live && project.status.includes('Coming Soon') && (
-                <p className="mt-7"><span className="rounded-[2px] border border-accent/50 px-4 py-2 font-mono text-[11px] uppercase tracking-widest2 text-accent">Live Demo Coming Soon</span></p>
+              {!project.links.live && project.status.includes('Paused') && (
+                <p className="mt-7"><span className="rounded-[2px] border border-accent/50 px-4 py-2 font-mono text-[11px] uppercase tracking-widest2 text-accent">Paused — private preview</span></p>
               )}
               <div className="mt-8 flex flex-wrap gap-4">
                 {project.links.live && (
@@ -103,7 +106,7 @@ export default function ProjectCase({ slug }) {
               ['Status', project.status],
               ['Project type', project.subtitle],
               ['Technology', project.stack.length ? project.stack.slice(0, 4).join(' · ') : 'To be confirmed'],
-              ['Live demo', project.links.live ? 'Available — link above' : (project.status.includes('Coming Soon') ? 'Coming soon' : 'Not published yet')],
+              ['Live demo', project.links.live ? 'Available — link above' : (project.status.includes('Paused') ? 'Paused — private preview' : 'Not published yet')],
             ].map(([k, v]) => (
               <div key={k} className="bg-card p-5">
                 <dt className="folio text-muted">{k}</dt>

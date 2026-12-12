@@ -74,14 +74,14 @@ export default function Gallery({ items, projectTitle }) {
           role="dialog"
           aria-modal="true"
           aria-label={`${projectTitle} — image viewer`}
-          className="fixed inset-0 z-[60] flex flex-col bg-navy/95 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex flex-col bg-ink/95 backdrop-blur-sm"
           onClick={close}
         >
           <div
             className="flex items-center justify-between gap-4 px-4 pb-2 pt-[max(1rem,env(safe-area-inset-top))] sm:px-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <p className="folio text-soft">
+            <p className="folio text-paper/70">
               {open + 1} / {items.length}
             </p>
             <button
@@ -111,7 +111,7 @@ export default function Gallery({ items, projectTitle }) {
                 alt={current.alt}
                 className="mx-auto max-h-[74vh] w-auto max-w-full rounded-xl border border-line object-contain"
               />
-              <figcaption className="mx-auto max-w-2xl px-2 pt-3 text-sm leading-relaxed text-soft">
+              <figcaption className="mx-auto max-w-2xl px-2 pt-3 text-sm leading-relaxed text-paper/80">
                 {current.caption}
               </figcaption>
             </figure>

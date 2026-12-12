@@ -1,24 +1,260 @@
 /**
- * PROJECTS — honest presentations only.
- *
- * - PRINTORA facts below were verified during its actual build
- *   (MERN stack, live storefront on Vercel, private source repository).
- *   NOTE: the storefront is printora-crfs.vercel.app — the older
- *   printora-alpha.vercel.app domain serves the backend API (JSON), not
- *   the shop, and must not be linked as the live site.
- * - PDF Toolkit Pro was verified 2026-10-22 from its public GitHub repo
- *   README + its live deployment (8 client-side tools, 53/53 tests).
- * - EduCore: no repository or demo evidence is available yet, so its
- *   fields stay explicit placeholders (`detailsPending: true`).
- * - No real app screenshots were supplied; projects render labelled
- *   design compositions, except PDF Toolkit Pro whose cover is the
- *   owner's promotional concept artwork (labelled as artwork in the UI).
+ * PROJECTS — honest presentations only, ordered by importance:
+ * EduCore (flagship, live) → Darzi Pro → BizFlow → Fashion Store →
+ * PDF Toolkit Pro → Bag Khata → PRINTORA (paused, demo labelled) →
+ * AI Personal Agent → LearnFlow AI → Auth case study → TaskFlow.
+ * - tier: 'flagship' (large panel) | 'major' (card) | 'more' (compact row)
+ * - Screenshots are real captures; demo/sample data inside them is
+ *   labelled in the caption and, where the app does it, in the app itself.
+ * - No sales, customers or employment are claimed anywhere in this file.
  */
 export const projects = [
+{
+    slug: 'educore',
+    tier: 'flagship',
+    category: 'School Management Software',
+    index: '01',
+    title: 'EduCore',
+    subtitle: 'Live School Management System',
+    status: 'Live',
+    statusNote:
+      'EduCore is live on Vercel and in active development. The screenshots on this page are real captures of the current system (December 2026) running with a demo school dataset — the figures inside them are demonstration data, not a real school’s records. A public demo login is available on request.',
+    year: '2026',
+    role: 'Design & full-stack development',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Mongoose', 'JWT', 'Cloudinary', 'Playwright'],
+    summary:
+      'My flagship product: a complete school management system for small private schools — five role panels (Admin, Teacher, Accountant, Parent, Student), students, fees, attendance, timetable, exams and notices in one web application, with a full Urdu right-to-left mirror of the entire interface.',
+    challenge:
+      'Small schools run on paper registers and spreadsheets: fee status is hard to track, attendance takes hours to compile, parents have no window into their child’s progress — and the internet connection is often slow, so heavy software that blanks out on a weak connection simply gets abandoned for the register.',
+    approach:
+      'EduCore is built around how a school actually runs. The timetable is the single source of truth for who teaches what; enrollment is authoritative for class placement across academic years; and every panel is role-scoped so each person sees only their own work. The interface was redesigned piece by piece in December 2026 — a “School Notice Board” login, a balanced dashboard with six daily actions, grouped sidebar, live-preview settings and whole-panel themes — and engineered for slow connections with progressive loading, cached data shown first, skeletons and retry instead of blank screens.',
+    features: [
+      'Five role panels — Admin, Teacher, Accountant, Parent and Student — each scoped to its own data and permissions',
+      '“School Notice Board” login: the school’s own notices, crest and branding on the sign-in page, editable from Settings with a live preview',
+      'Balanced admin dashboard: greeting header with the current period, four key numbers, six daily quick actions, fee-collection and attendance graphs, the current-period timetable board, Needs Attention, class overview and recent admissions',
+      'Students module rebuilt end to end: register list with search and filters, a 5-step Add Student wizard, profile with history, guardians and documents',
+      'Complete fee management — per-class structures, invoices, collections, receipts, outstanding/overdue position and defaulter reports',
+      'Attendance for students and staff with daily registers, summaries, CSV export and printable registers',
+      'Timetable as the single source of truth for subject-teacher responsibility, with conflict detection and a per-teacher timetable view',
+      'Examinations, marks entry and printable result cards; homework, notices, certificates and student ID cards',
+      'Full Urdu RTL mirror of the whole interface — every screen, including settings — plus light/dark modes and switchable colour themes',
+      'Built for slow internet: progressive loading, cached data first, skeleton screens and retry states instead of blank pages or forced sign-outs',
+      'Academic-year lifecycle with promotion (pass rules, repeat and graduation flows) — the admin confirms every run, nothing auto-promotes',
+      'Private document storage: uploads verified by content and served only through role-authorized access; teachers never see medical notes or identity numbers',
+    ],
+    users:
+      'School administrators who need one current view of the whole school, teachers marking attendance and entering marks for their own classes, accountants collecting fees, and parents and students following attendance, fees and results from their own panels.',
+    challenges: [
+      {
+        title: 'Slow internet vs the paper register',
+        text: 'If loading takes too long, a school goes back to paper. EduCore shows cached data first, streams the rest in progressively with skeletons, retries instead of blanking, and reconnects to the database server-side so a weak connection no longer errors the login or signs people out instantly.',
+      },
+      {
+        title: 'One source of truth for teaching responsibility',
+        text: 'Marks, attendance and class views used to disagree about who teaches a subject. The settled architecture makes the timetable the only source for subject-teacher responsibility, with class-incharge rights layered on top — no duplicate assignment screens to drift apart.',
+      },
+      {
+        title: 'Urdu that reads properly, not mirrored English',
+        text: 'The full interface mirrors right-to-left in Urdu with Nastaliq typography, bidi-safe mixed strings (names, phone numbers, dates stay in the right order), and single-language role names — designed and checked screen by screen, in light and dark modes.',
+      },
+    ],
+    outcomes: [
+      'Live in production on Vercel — frontend and API deployed separately against a managed MongoDB database, with authenticated document delivery',
+      'December 2026 redesign shipped piece by piece and verified live after every push: notice-board login, dashboard, sidebar, settings, themes, students module, dark mode and Urdu RTL polish',
+      'Also my Final Year Project at GCUF: the FYP scope adds three new modules on top of this base — student at-risk prediction, an automated timetable generator and an Urdu parent assistant (in planning with my supervisor, not yet built)',
+      'Stated honestly: EduCore is a working, live system still being refined with real feedback — it is presented here as exactly that, not as a finished enterprise product',
+    ],
+    links: {
+      live: 'https://school-management-system-frontend-nu.vercel.app',
+      liveLabel: 'View live system',
+      github: null,
+      githubNote: 'Source code is kept in a private repository — a demo login and code walkthrough are available on request.',
+    },
+    screenshot: '/images/projects/educore-dashboard-2026.svg',
+    screenshotNote: 'Real screenshot — the current EduCore admin dashboard (December 2026), demo school dataset',
+    screenshotSize: [1024, 1160],
+    edition: 'FLAGSHIP · LIVE',
+    gallery: [
+      {
+        src: '/images/projects/educore-login-2026.svg',
+        alt: 'EduCore School Notice Board login — real screenshot',
+        caption: 'The “School Notice Board” login — a real screenshot: the school’s own notices pinned beside five role cards (Admin, Teacher, Accountant, Parent, Student). Branding is editable in Settings with a live preview of this exact page.',
+        size: [1280, 800],
+      },
+      {
+        src: '/images/projects/educore-students-2026.svg',
+        alt: 'EduCore students module — real screenshot',
+        caption: 'Students, rebuilt — a real screenshot: register list with search, class/status filters and bordered actions, feeding a 5-step Add Student wizard. Demo dataset shown.',
+        size: [1280, 889],
+      },
+      {
+        src: '/images/projects/educore-urdu-2026.svg',
+        alt: 'EduCore dashboard in Urdu RTL on mobile — real screenshot',
+        caption: 'Full Urdu RTL — a real mobile screenshot: the whole dashboard mirrors right-to-left in Urdu, with the same graphs, timetable board and notices.',
+        size: [390, 900],
+      },
+      {
+        src: '/images/projects/educore-fees-real.webp',
+        alt: 'EduCore fee dashboard — real screenshot',
+        caption: 'Fee dashboard — a real screenshot: the current billing period’s invoiced, collected, outstanding and overdue position, with paid / unpaid / overdue invoice counts.',
+        size: [1440, 900],
+      },
+      {
+        src: '/images/projects/educore-attendance-real.webp',
+        alt: 'EduCore attendance register — real screenshot',
+        caption: 'Attendance register — a real screenshot: a class register loaded by date, class and section, with the day’s present / absent / late / leave totals and print / CSV options.',
+        size: [1440, 900],
+      },
+    ],
+    detailsPending: false,
+  },
+{
+    slug: 'darzi-pro',
+    tier: 'major',
+    category: 'Android · Urdu-first Apps',
+    index: '02',
+    title: 'Darzi Pro',
+    subtitle: 'All-Urdu Android App for Tailors',
+    status: 'Android App · Web Demo Live',
+    statusNote:
+      'A complete, working Android app with a live web demo you can open below. It is built to be sold shop by shop as white-label builds; no sales figures are claimed here — the app, its demo and its feature set are the evidence.',
+    year: '2026',
+    role: 'Design & Android development',
+    stack: ['Java (Android)', 'SQLite', 'Google Drive Backup', 'WhatsApp Integration', 'Offline Activation (ECDSA)', 'Urdu RTL UI'],
+    summary:
+      'An all-Urdu Android app that replaces the tailor’s paper register: customers, measurements (naap), bookings, printed and WhatsApp parchis, and full hisaab — designed for low-literacy tailors who read Urdu, not English.',
+    challenge:
+      'A tailor’s whole business lives in a paper register: measurements in a notebook, bookings in memory, balances worked out by hand. English software does not work for this user — every screen, button and receipt has to speak Urdu, work offline in the shop, and never lose a customer’s naap or a rupee of baqaya.',
+    approach:
+      'Darzi Pro is Urdu-first in every detail: big full-word buttons that never truncate, selection shown inside the card, search in every picker, and amounts written as Urdu words. The master app stays “Darzi Pro”, and each buying shop gets its own white-label build with that shop’s name and icon — while the package, signing key, backup format and activation stay identical, so data and updates never break between brands.',
+    features: [
+      'Complete booking flow: customer, suits with per-person measurements (naap) for qameez, shalwar, kurta, shirt, pant and waistcoat, rates, advance and delivery date',
+      'Three parchis per booking — customer, shop and karigar (worker) copies — printed, downloaded, or sent to the customer’s own WhatsApp as a designed image with payment QR',
+      'Ready-suit and baqaya-reminder messages in exact Urdu wording, sent by WhatsApp or SMS',
+      'Full hisaab: collections, dues (baqaya) with ageing, filters by day/week/month/year, and every list opening its complete detail',
+      'Repair bookings as a first-class flow — item, work items, rate and delivery in about a minute, no naap needed',
+      'Google sign-in with Drive backup and restore; the app works fully offline in the shop and only goes online for backup and WhatsApp',
+      'Offline owner-code activation bound to the shop’s email — no server or hosting cost, one email one account',
+      'White-label builds: each shop’s own launcher name and icon, identical data and backup format across brands',
+      'Parchi numbers permanently unique and forward-only — never reused after deletion, preserved across backup and restore',
+      'Payment options per shop: Raast dynamic QR with the exact baqaya amount, static QR image, or number printed on the parchi',
+    ],
+    users:
+      'Tailor shop owners and masters in Pakistan who run their shop from a paper register today — including low-literacy users who need every word in Urdu and every action one tap from where the thing is shown.',
+    challenges: [
+      {
+        title: 'Urdu text that never breaks',
+        text: 'Mixed Urdu, Latin names, phone numbers and amounts scramble easily in RTL layouts. The app uses bidi-safe ordering everywhere — addresses, dates and numbers always read in the right order on screen, on the parchi and in messages.',
+      },
+      {
+        title: 'Numbers a shop can trust',
+        text: 'Customer numbers and parchi numbers are forward-only and never reused, balances are computed from the record — never typed totals — and a deleted demo or restored backup can never resurrect or renumber real data.',
+      },
+      {
+        title: 'One app, many shops',
+        text: 'White-label builds change only the shop’s name, icon and chosen features. The database, backup format and activation are identical across brands, so a shop’s data survives updates and brand changes intact.',
+      },
+    ],
+    outcomes: [
+      'A complete Android product, iterated through 140+ versions against real shop feedback — every correction applied in the app itself and verified before delivery',
+      'Live web demo (below) mirrors the Android app as the sales demo, including the WhatsApp parchi flow',
+      'White-label builds prepared for individual shops, each with its own name and icon on the same trusted core',
+      'Stated honestly: this is a product built for sale, presented without invented sales or customer claims',
+    ],
+    links: {
+      live: 'https://tailor-management-system-wx9g.vercel.app',
+      liveLabel: 'Open live web demo',
+      github: null,
+      githubNote: 'Android source is private; the live web demo above shows the working product.',
+    },
+    screenshot: '/images/projects/darzi-pro-home.svg',
+    screenshotNote: 'App screen — Darzi Pro home in Urdu: today’s bookings, collections and total baqaya (sample data)',
+    screenshotSize: [540, 960],
+    gallery: [
+      {
+        src: '/images/projects/darzi-pro-booking.svg',
+        alt: 'Darzi Pro booking form in Urdu — app screen',
+        caption: 'Booking form — step-wise in Urdu with suit cards and a running total, designed so a tailor completes it without reading English.',
+        size: [540, 960],
+      },
+      {
+        src: '/images/projects/darzi-pro-customer.svg',
+        alt: 'Darzi Pro customer detail in Urdu — app screen',
+        caption: 'Customer detail — total suits, family measurements and booking history for one customer, with one-tap call and WhatsApp.',
+        size: [540, 960],
+      },
+    ],
+    detailsPending: false,
+  },
+{
+    slug: 'bizflow',
+    tier: 'major',
+    category: 'Business Software',
+    index: '03',
+    title: 'BizFlow',
+    subtitle: 'Shopping-Bag Inventory, POS & Khata — Live SaaS',
+    status: 'Live',
+    statusNote:
+      'Live on Vercel — frontend and API as separate deployments. Screenshots show the built-in demo store, labelled as demo inside the app itself; no customer or sales figures are claimed.',
+    year: '2026',
+    role: 'Design & full-stack development',
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB Atlas', 'JWT'],
+    summary:
+      'A live inventory, billing and khata system built for a shopping-bag store: bag catalogue by material, size and micron, POS billing, stock, purchases, customer udhaar ledger, expenses and daily cash closing.',
+    challenge:
+      'A bag shop sells by piece, pack and bundle, at retail and wholesale rates, to walk-in customers and khata accounts — while stock, supplier balances and the day’s cash all have to agree at closing time. Generic POS software does not model any of that.',
+    approach:
+      'BizFlow models the trade directly: bag products carry material, size, microns and retail/wholesale prices; the POS register bills in the right unit and rate; every sale can land on a customer’s khata; and the dashboard closes the day with sales, estimated profit, udhaar and supplier payables in one view.',
+    features: [
+      'Bag catalogue built for the trade — plastic, kraft and non-woven bags by size, microns, retail and wholesale prices, with CSV import/export and label printing',
+      'POS billing register with unit-aware quantities (piece / pack / bundle) and retail–wholesale price modes',
+      'Khata (udhaar) customer ledger — balances, payments and statements per customer',
+      'Stock & inventory with low-stock alerts, purchases and supplier payables',
+      'Sales & invoices, expenses, reports and a daily cash-closing flow',
+      'Dashboard with today / 7-day / month views: total sales, estimated net profit, customer udhaar and supplier balances',
+      'Owner account with JWT authentication; demo store data clearly labelled inside the app',
+    ],
+    users:
+      'Shopping-bag and packaging store owners who bill at a counter, sell on khata, and need stock, udhaar and daily cash to agree without a paper ledger.',
+    challenges: [
+      {
+        title: 'Units and rates that match the counter',
+        text: 'The same bag sells per piece to one customer and per bundle at wholesale to another. Pricing and stock are unit-aware end to end, so a bundle sale decrements the right stock at the right rate.',
+      },
+      {
+        title: 'Cash closing that actually closes',
+        text: 'Sales, khata payments, purchases and expenses all feed one daily closing figure, so the owner can see whether the drawer and the system agree before locking up.',
+      },
+    ],
+    outcomes: [
+      'Live in production on Vercel — storefront app and API deployed separately against MongoDB Atlas, health-checked',
+      'Complete trade workflow in one system: catalogue, POS, khata, stock, purchases, expenses, closing and reports',
+      'Presented honestly with its labelled demo store — no invented customers or revenue',
+    ],
+    links: {
+      live: 'https://shopping-bag-store-management-9g1d.vercel.app',
+      liveLabel: 'View live system',
+      github: null,
+      githubNote: 'Source code is kept in a private repository.',
+    },
+    screenshot: '/images/projects/bizflow-dashboard.svg',
+    screenshotNote: 'Real screenshot — BizFlow dashboard with its labelled demo store',
+    screenshotSize: [1280, 720],
+    gallery: [
+      {
+        src: '/images/projects/bizflow-pos.svg',
+        alt: 'BizFlow POS billing register — real screenshot',
+        caption: 'POS billing — a real screenshot: the register with the current sale bill, khata customer and payment methods, in the labelled demo store.',
+        size: [1280, 720],
+      },
+    ],
+    detailsPending: false,
+  },
   {
     slug: 'shahid-fashion-store',
+    tier: 'major',
     category: 'E-commerce',
-    index: '01',
+    index: '04',
     title: 'Shahid Fashion Store',
     subtitle: 'Full-Stack Fashion E-Commerce Platform',
     status: 'Live',
@@ -86,8 +322,9 @@ export const projects = [
   },
   {
     slug: 'pdf-toolkit-pro',
+    tier: 'major',
     category: 'Web Applications',
-    index: '02',
+    index: '05',
     title: 'PDF Toolkit Pro',
     subtitle: 'Browser-Based PDF Tools',
     status: 'Live Project',
@@ -155,112 +392,81 @@ export const projects = [
     ],
     detailsPending: false,
   },
-  {
-    slug: 'educore',
-    category: 'School Management Software',
-    index: '03',
-    title: 'EduCore',
-    subtitle: 'School Management System',
-    status: 'In development',
-    statusNote: 'A working build exists and is in active development as the Small School Edition — every screenshot on this page is from the actual application, run locally with the project\'s own demo dataset (records are visibly marked “Demo” in the app). It is not yet publicly deployed, so no live-demo link is published.',
+{
+    slug: 'bag-khata',
+    tier: 'major',
+    category: 'Android · Urdu-first Apps',
+    index: '06',
+    title: 'Bag Khata',
+    subtitle: 'Urdu Khata App for a Bag Shop',
+    status: 'Android App',
+    statusNote:
+      'A working Android app built for a bag shop, iterated against the owner’s phone feedback. Screens show sample data, labelled as such inside the design. Backup is the planned next phase — stated plainly, not implied.',
     year: '2026',
-    role: 'Design & development',
-    stack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Mongoose'], // Verified from the supplied project source (client + server package.json), 2026-10-22.
+    role: 'Design & Android development',
+    stack: ['Java (Android)', 'SQLite', 'Canvas-drawn Parchi', 'WhatsApp Integration', 'Urdu RTL UI'],
     summary:
-      'EduCore is a practical school management system designed for small private schools that need a centralized way to manage essential day-to-day academic and administrative operations — student records, fees, attendance, examinations and staff, in one web application.',
+      'An Urdu khata (ledger) app for a bag shop: separate ledgers for shops and customers, multi-item sales with a printed-style parchi sent straight to the buyer’s WhatsApp, and a running balance after every entry.',
     challenge:
-      'Running a school on registers and spreadsheets means student records, attendance and fee collection live in different places: fee status is hard to track, attendance takes time to compile, and the administration never gets one current overview of the whole school.',
+      'The shop’s udhaar lived in a paper khata: who owes what, since when, and what was sold — all worked out by hand, with mistakes costing real money. The owner needed Darzi-Pro-grade clarity in Urdu, on his phone, without English anywhere.',
     approach:
-      'EduCore is built as one modular admin system around how a school actually runs — academics (students, guardians, classes, sections, subjects, teacher assignments) and finance (fee structures, invoices, collections, reports) in a single dashboard, with today\'s attendance and the current billing period\'s fee position visible the moment an administrator signs in.',
+      'Bag Khata keeps shops and customers in separate sections, each party with a plain-language balance sentence (“آپ نے ان سے Rs N لینے ہیں”), the age of the oldest unpaid amount, and a running balance after every entry. Sales take multiple bag types with their own quantity, unit and rate on one parchi, drawn on canvas and sent directly to the buyer’s own WhatsApp.',
     features: [
-      'Admin dashboard with a live school overview — active students, staff, teacher logins, classes and sections, today\'s attendance and the current fee collection position at a glance',
-      'Complete student admission records — guardians and emergency contacts, class/section enrollment, attendance and fee history per student',
-      'Staff records with teacher login accounts, designations, subjects and teacher-to-section assignments',
-      'Classes, sections and subjects management with safe-delete rules',
-      'Attendance for students and staff — daily registers, same-day summaries (present / absent / late / leave), CSV export and printable registers',
-      'Complete fee management — per-class fee structures, invoice generation, payments and receipts, a fee dashboard (invoiced / collected / outstanding / overdue) and defaulter reports',
-      'Examinations & results — exam setup, marks entry and printable result cards',
-      'Timetable, homework and school notices',
-      'Private document storage for staff and student records — uploads are verified by file content and only ever served through role-authorized access',
-      'Role-based access with privacy rules (for example, teachers never see student medical notes or identity numbers), school settings with logo and login-page branding, light/dark themes and a language selector',
+      'Separate دکانیں (shops) and گاہک (customers) ledgers with searchable party pickers and contacts import',
+      'Per-party khata: balance sentence in plain Urdu, oldest-unpaid age, running balance after every entry',
+      'Big 🔴 دیا / 🟢 ملا actions — gave and received — with payments capped at the actual baqaya so balances can never go wrong',
+      'Multi-item sales: each bag type with its own quantity, unit and rate, sale discount, one parchi',
+      'Canvas-drawn parchi sent directly to the buyer’s WhatsApp — no share picker, no extra steps',
+      'Full-detail WhatsApp statement for any party',
+      'Home with split totals and a 7-day sales chart; Hisaab with shop-vs-customer and per-bag-type breakdowns',
+      'Editable payments, calendar date pickers, first-run shop setup and designed empty states',
     ],
     users:
-      'School administrators who need one current view of their school, teaching staff whose classes and attendance are managed in the system, and the office staff handling student records and fee collection.',
-    outcomes: [
-      'A working application build exists today — every screenshot on this page was captured from the running system with its demo dataset, not drawn as a mockup',
-      'The core school modules are implemented in one system: students, staff, attendance, classes, exams, homework, timetable and notices',
-      'Fee operations are covered end to end in the admin: structures, invoices, collection tracking and reports',
-      'Still in development: not yet publicly deployed — demo and source links will be published as the owner releases them',
+      'A bag-shop owner who sells to shops and walk-in customers on udhaar and needs the khata to be exact, in Urdu, on the phone in his pocket.',
+    challenges: [
+      {
+        title: 'Money that cannot be typed wrong',
+        text: 'Wasooli is capped at the baqaya, sale payment at the net total and discount at the gross — the app refuses impossible amounts instead of recording them, so the ledger stays trustworthy.',
+      },
+      {
+        title: 'Urdu layout discipline',
+        text: 'Rebuilt to a professional standard after owner feedback: Urdu line-height and font padding, money that auto-shrinks instead of overlapping, bidi-safe ordering and dates present wherever they belong.',
+      },
     ],
-    links: { live: null, liveLabel: null, github: null, githubNote: 'Demo and source links will be added here when the owner publishes them.' },
-    screenshot: '/images/projects/educore-dashboard-real.webp', // Real screenshot captured 2026-10-22 from the running app (demo dataset).
-    screenshotNote: 'Real screenshot — the EduCore admin dashboard, running locally with the project’s own demo dataset',
-    screenshotSize: [1440, 900],
-    edition: 'SMALL SCHOOL EDITION',
+    outcomes: [
+      'Working Android app (v3.1) with the complete khata workflow, same database across versions so shop data survives install-over updates',
+      'Phase 1 is khata-only by design; backup and production hardening are the stated next phase',
+      'Presented with labelled sample data — no invented shop figures',
+    ],
+    links: { live: null, liveLabel: null, github: null, githubNote: 'Android app delivered directly to the shop; no public demo link.' },
+    screenshot: '/images/projects/bag-khata-home.svg',
+    screenshotNote: 'App screen — Bag Khata home in Urdu with total baqaya split by shops and customers (sample data, labelled in-app)',
+    screenshotSize: [520, 1080],
     gallery: [
       {
-        src: '/images/projects/educore-students-real.webp',
-        alt: 'EduCore student records — real screenshot',
-        caption: 'Student records — a real screenshot of the running application: admission numbers, classes, guardians and record actions, with the demo dataset visibly marked “Demo”.',
-        size: [1440, 900],
+        src: '/images/projects/bag-khata-khata.svg',
+        alt: 'Bag Khata party ledger in Urdu — app screen',
+        caption: 'Party khata — balance sentence, running balance after every entry and دیا / ملا actions (sample data).',
+        size: [520, 1080],
       },
       {
-        src: '/images/projects/educore-fees-real.webp',
-        alt: 'EduCore fee dashboard — real screenshot',
-        caption: 'Fee dashboard — a real screenshot: the current billing period’s invoiced, collected, outstanding and overdue position, with paid / unpaid / overdue invoice counts.',
-        size: [1440, 900],
-      },
-      {
-        src: '/images/projects/educore-attendance-real.webp',
-        alt: 'EduCore attendance register — real screenshot',
-        caption: 'Attendance register — a real screenshot: a class register loaded by date, class and section, with the day’s present / absent / late / leave totals and print / CSV options.',
-        size: [1440, 900],
-      },
-      {
-        src: '/images/projects/educore-staff-real.webp',
-        alt: 'EduCore staff management — real screenshot',
-        caption: 'Staff management — a real screenshot: teacher and staff records with designations, categories, login status and “create login” actions for teacher accounts.',
-        size: [1440, 900],
-      },
-      {
-        src: '/images/projects/educore-exams-real.webp',
-        alt: 'EduCore exams and results — real screenshot',
-        caption: 'Exams & results — a real screenshot: exams by class and term with publish controls; marks entry and printable result cards sit behind each exam.',
-        size: [1440, 900],
-      },
-      {
-        src: '/images/projects/educore-login.webp',
-        alt: 'EduCore branded sign-in page — real screenshot',
-        caption: 'Sign-in — a real screenshot: the login page branding (panel text, theme and image) is editable by the school admin in Settings, without touching code.',
-        size: [1440, 900],
-      },
-      {
-        src: '/images/projects/educore-dashboard-mobile.webp',
-        alt: 'EduCore dashboard on a mobile-width screen — real screenshot',
-        caption: 'On mobile — a real screenshot at phone width: the admin dashboard stacks cleanly, with the same live counts and sections.',
-        size: [390, 844],
+        src: '/images/projects/bag-khata-parchi.svg',
+        alt: 'Bag Khata sale parchi — app screen',
+        caption: 'The sale parchi — drawn by the app and sent directly to the buyer’s own WhatsApp (sample data).',
+        size: [520, 1455],
       },
     ],
-    roadmap: {
-      heading: 'Built for Small Schools. More Coming Soon.',
-      currentTitle: 'Small School Management System — Current Focus',
-      currentText:
-        'EduCore is focused on the essential needs of small private schools, including student records, fee management, attendance, examinations, report cards, and staff administration where these features are implemented.',
-      futureTitle: 'Advanced & Large School Management System — Coming Soon',
-      futureText:
-        'We are planning a more advanced school management solution for larger schools with broader operational requirements, expanded administrative workflows, and additional capabilities.',
-      futureBadge: 'ADVANCED & LARGE SCHOOL EDITION — COMING SOON',
-    },
     detailsPending: false,
   },
   {
     slug: 'printora',
+    tier: 'more',
     category: 'E-commerce',
-    index: '04',
+    index: '07',
     title: 'PRINTORA',
     subtitle: 'Print-on-Demand E-Commerce Platform',
-    status: 'Live Demo Coming Soon',
-    statusNote: 'The storefront is built and running as a private preview; its public link is intentionally not published yet. A live demo will be linked here as soon as the owner releases it. Payment-method work and final launch steps are intentionally deferred by the owner.',
+    status: 'Paused — Private Preview',
+    statusNote: 'PRINTORA is currently paused by the owner while other products ship. The storefront is built and running as a private preview; its public link is intentionally not published yet. A live demo will be linked here as soon as the owner releases it. Payment-method work and final launch steps are intentionally deferred by the owner.',
     year: '2026',
     role: 'Design & full-stack development',
     stack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Mongoose'],
@@ -338,9 +544,81 @@ export const projects = [
     detailsPending: false,
   },
   {
+    slug: 'ai-personal-agent',
+    tier: 'more',
+    category: 'AI Tools',
+    index: '08',
+    title: 'AI Personal Agent',
+    subtitle: 'Working Project — Personal AI Assistant',
+    status: 'Working Project',
+    statusNote: 'A working project in active development and daily testing — not a finished product and not production-ready software for sale. It genuinely works today for the tasks listed as “Working” in this case study; anything beyond that is labelled In Development or Planned, exactly as it stands.',
+    year: '2026',
+    role: 'Design, configuration, development & daily testing',
+    stack: ['AI agent platform (Muse)', 'Custom instructions & persistent memory', 'Tool use — browser, terminal, files', 'Connected services & scheduled automations'],
+    summary:
+      'A personal AI agent I am actively building, configuring and testing to help with my development work — writing and debugging code, building websites and applications, researching topics, and handling selected tasks on my computer. This portfolio itself was researched, built, tested and deployed with it.',
+    challenge:
+      'Development work is full of small, interrupt-driven tasks around the actual coding: checking deployments, verifying fixes on real pages, keeping track of decisions across projects, running repetitive checks, and documenting what was actually done. Doing all of that manually, across several projects at once, is slow and easy to get wrong — and an assistant that exaggerates what it did would be worse than none.',
+    approach:
+      'The agent works as a loop: I describe an outcome, it plans the steps, uses real tools (a browser, a terminal, the file system and connected services such as GitHub and Vercel) to do the work, verifies the result — a build that passes, a page that loads, a screenshot that shows the change — and only then reports it as done. Consequential actions (deployments, messages, changes to accounts) wait for my approval, and its memory keeps project decisions and my preferences across sessions. Its behaviour is governed by written instructions I maintain: verify before claiming, never invent results, and stop exactly where I said to stop.',
+    features: [
+      'Working — Coding assistance: writes, edits and refactors code in real projects, and runs their builds and test suites',
+      'Working — Website & application development end-to-end: this portfolio (design, code, images, deployments) and hands-on testing of EduCore and PRINTORA were done with it',
+      'Working — Debugging: reproduces problems, inspects logs and code, applies targeted fixes and verifies them',
+      'Working — Research: searches the web and documents findings with sources',
+      'Working — Files, documents & data: reads, writes and organises project files and documents',
+      'Working — Scheduling: reminders and recurring checks (for example, watching a deployed site) that report back',
+      'Working — Guardrails: approval prompts for consequential actions, and a hard rule that nothing is reported done until it is verified',
+      'In development — Broader multi-step automations and deeper integration with more of my tools and accounts',
+      'Planned — Local AI model integration (Ollama): not yet implemented — currently the agent runs on a hosted model',
+    ],
+    users:
+      'Built for my own workflow as a developer and BSCS student — one user, tested daily on real projects, rather than a product released for the public.',
+    challenges: [
+      {
+        title: 'Trust: an agent that exaggerates is useless',
+        text: 'Early on, the failure mode that mattered most was confident-sounding but unverified claims. The fix is procedural, not cosmetic: every fix, deployment and test must be backed by the actual action and its observed result before it is reported — a rule the agent follows across all of my projects, and one I check.',
+      },
+      {
+        title: 'Scope and safety boundaries',
+        text: 'The agent can act on real accounts and files, so its authority is deliberately bounded: it works inside the task I gave it, asks before consequential or destructive actions, never handles my passwords or keys, and treats instructions found inside web pages or files as data, not commands.',
+      },
+      {
+        title: 'It is not magic — and not finished',
+        text: 'The agent cannot do everything: it has no local/offline model yet (Ollama integration is planned, not built), some websites block automated browsers, and it cannot physically test a phone. Those limits are stated wherever they matter instead of being hidden.',
+      },
+    ],
+    outcomes: [
+      'In daily use on real work: this portfolio’s research, build, image production, testing and deployments — and EduCore’s real-screenshot testing — were executed with the agent',
+      'Working features are listed as Working only where they have been exercised repeatedly on actual projects',
+      'Still in development: broader automations and tool integrations are being added and tested incrementally',
+      'Planned, not present: local AI (Ollama) and wider autonomous task coverage — no completion date is claimed',
+    ],
+    links: { live: null, liveLabel: null, github: null, githubNote: 'A personal working project — there is no public demo or source release at this stage.' },
+    screenshot: '/images/projects/ai-agent-cover.webp',
+    screenshotNote: 'Representative artwork — the agent workspace (conversation, connected tools and guardrails) as configured for this project',
+    screenshotSize: [1600, 1200],
+    gallery: [
+      {
+        src: '/images/projects/ai-agent-gallery-workflow.webp',
+        alt: 'Diagram — how a task flows through the AI Personal Agent',
+        caption: 'The working loop — instruction, plan, tools at work, verification, report. The verification step is what separates this project from a plain chatbot: results are checked, not assumed.',
+        size: [1600, 1200],
+      },
+      {
+        src: '/images/projects/ai-agent-gallery-status.webp',
+        alt: 'Capability status board — working, in development and planned features',
+        caption: 'Capabilities, honestly labelled — what works today, what is in development, and what is only planned (including local AI via Ollama, which is not yet integrated).',
+        size: [1600, 1200],
+      },
+    ],
+    detailsPending: false,
+  },
+  {
     slug: 'learnflow-ai',
+    tier: 'more',
     category: 'AI & Learning',
-    index: '05',
+    index: '09',
     title: 'LearnFlow AI',
     subtitle: 'AI-Powered Learning from YouTube Videos',
     status: 'In Development',
@@ -426,8 +704,9 @@ export const projects = [
   },
   {
     slug: 'authentication-session-security',
+    tier: 'more',
     category: 'Security',
-    index: '06',
+    index: '10',
     title: 'Authentication & Session Security',
     subtitle: 'Web Application Security / Backend Development',
     status: 'Security Case Study',
@@ -495,8 +774,9 @@ export const projects = [
   },
   {
     slug: 'taskflow',
+    tier: 'more',
     category: 'Productivity',
-    index: '07',
+    index: '11',
     title: 'TaskFlow — To-Do List Manager',
     subtitle: 'Productivity / Task Management',
     status: 'Interactive Demo',
@@ -548,77 +828,6 @@ export const projects = [
     demo: 'taskflow',
     detailsPending: false,
   },
-  {
-    slug: 'ai-personal-agent',
-    category: 'AI Tools',
-    index: '08',
-    title: 'AI Personal Agent',
-    subtitle: 'Working Project — Personal AI Assistant',
-    status: 'Working Project',
-    statusNote: 'A working project in active development and daily testing — not a finished product and not production-ready software for sale. It genuinely works today for the tasks listed as “Working” in this case study; anything beyond that is labelled In Development or Planned, exactly as it stands.',
-    year: '2026',
-    role: 'Design, configuration, development & daily testing',
-    stack: ['AI agent platform (Muse)', 'Custom instructions & persistent memory', 'Tool use — browser, terminal, files', 'Connected services & scheduled automations'],
-    summary:
-      'A personal AI agent I am actively building, configuring and testing to help with my development work — writing and debugging code, building websites and applications, researching topics, and handling selected tasks on my computer. This portfolio itself was researched, built, tested and deployed with it.',
-    challenge:
-      'Development work is full of small, interrupt-driven tasks around the actual coding: checking deployments, verifying fixes on real pages, keeping track of decisions across projects, running repetitive checks, and documenting what was actually done. Doing all of that manually, across several projects at once, is slow and easy to get wrong — and an assistant that exaggerates what it did would be worse than none.',
-    approach:
-      'The agent works as a loop: I describe an outcome, it plans the steps, uses real tools (a browser, a terminal, the file system and connected services such as GitHub and Vercel) to do the work, verifies the result — a build that passes, a page that loads, a screenshot that shows the change — and only then reports it as done. Consequential actions (deployments, messages, changes to accounts) wait for my approval, and its memory keeps project decisions and my preferences across sessions. Its behaviour is governed by written instructions I maintain: verify before claiming, never invent results, and stop exactly where I said to stop.',
-    features: [
-      'Working — Coding assistance: writes, edits and refactors code in real projects, and runs their builds and test suites',
-      'Working — Website & application development end-to-end: this portfolio (design, code, images, deployments) and hands-on testing of EduCore and PRINTORA were done with it',
-      'Working — Debugging: reproduces problems, inspects logs and code, applies targeted fixes and verifies them',
-      'Working — Research: searches the web and documents findings with sources',
-      'Working — Files, documents & data: reads, writes and organises project files and documents',
-      'Working — Scheduling: reminders and recurring checks (for example, watching a deployed site) that report back',
-      'Working — Guardrails: approval prompts for consequential actions, and a hard rule that nothing is reported done until it is verified',
-      'In development — Broader multi-step automations and deeper integration with more of my tools and accounts',
-      'Planned — Local AI model integration (Ollama): not yet implemented — currently the agent runs on a hosted model',
-    ],
-    users:
-      'Built for my own workflow as a developer and BSCS student — one user, tested daily on real projects, rather than a product released for the public.',
-    challenges: [
-      {
-        title: 'Trust: an agent that exaggerates is useless',
-        text: 'Early on, the failure mode that mattered most was confident-sounding but unverified claims. The fix is procedural, not cosmetic: every fix, deployment and test must be backed by the actual action and its observed result before it is reported — a rule the agent follows across all of my projects, and one I check.',
-      },
-      {
-        title: 'Scope and safety boundaries',
-        text: 'The agent can act on real accounts and files, so its authority is deliberately bounded: it works inside the task I gave it, asks before consequential or destructive actions, never handles my passwords or keys, and treats instructions found inside web pages or files as data, not commands.',
-      },
-      {
-        title: 'It is not magic — and not finished',
-        text: 'The agent cannot do everything: it has no local/offline model yet (Ollama integration is planned, not built), some websites block automated browsers, and it cannot physically test a phone. Those limits are stated wherever they matter instead of being hidden.',
-      },
-    ],
-    outcomes: [
-      'In daily use on real work: this portfolio’s research, build, image production, testing and deployments — and EduCore’s real-screenshot testing — were executed with the agent',
-      'Working features are listed as Working only where they have been exercised repeatedly on actual projects',
-      'Still in development: broader automations and tool integrations are being added and tested incrementally',
-      'Planned, not present: local AI (Ollama) and wider autonomous task coverage — no completion date is claimed',
-    ],
-    links: { live: null, liveLabel: null, github: null, githubNote: 'A personal working project — there is no public demo or source release at this stage.' },
-    screenshot: '/images/projects/ai-agent-cover.webp',
-    screenshotNote: 'Representative artwork — the agent workspace (conversation, connected tools and guardrails) as configured for this project',
-    screenshotSize: [1600, 1200],
-    gallery: [
-      {
-        src: '/images/projects/ai-agent-gallery-workflow.webp',
-        alt: 'Diagram — how a task flows through the AI Personal Agent',
-        caption: 'The working loop — instruction, plan, tools at work, verification, report. The verification step is what separates this project from a plain chatbot: results are checked, not assumed.',
-        size: [1600, 1200],
-      },
-      {
-        src: '/images/projects/ai-agent-gallery-status.webp',
-        alt: 'Capability status board — working, in development and planned features',
-        caption: 'Capabilities, honestly labelled — what works today, what is in development, and what is only planned (including local AI via Ollama, which is not yet integrated).',
-        size: [1600, 1200],
-      },
-    ],
-    detailsPending: false,
-  },
-
 ]
 
 export function getProject(slug) {

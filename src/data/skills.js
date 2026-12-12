@@ -1,27 +1,27 @@
 export const skillGroups = [
   {
     title: 'Frontend Development',
-    skills: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'React', 'Tailwind CSS', 'Responsive Design', 'Component Architecture'],
+    skills: ['React', 'Vite', 'JavaScript (ES6+)', 'Tailwind CSS', 'HTML5', 'CSS3', 'Responsive Design', 'Urdu RTL Interfaces'],
   },
   {
     title: 'Backend Development',
-    skills: ['Node.js', 'Express.js', 'REST APIs', 'JWT Authentication', 'Server-side Validation', 'File Uploads & Processing'],
+    skills: ['Node.js', 'Express.js', 'REST APIs', 'JWT Authentication', 'Role-Based Access', 'Server-side Validation', 'File Uploads & Processing'],
+  },
+  {
+    title: 'Android Development',
+    skills: ['Java (Android)', 'SQLite', 'Offline-first Apps', 'Urdu-first UI for Low-Literacy Users', 'WhatsApp Integration', 'Google Drive Backup', 'White-label Builds'],
   },
   {
     title: 'Databases',
-    skills: ['MongoDB', 'Mongoose'],
+    skills: ['MongoDB', 'Mongoose', 'MongoDB Atlas', 'SQLite'],
   },
   {
     title: 'Programming Languages',
-    skills: ['JavaScript', 'Python — Basic Knowledge'],
+    skills: ['JavaScript', 'Java', 'Python — Basic Knowledge'],
   },
   {
-    title: 'AI & AI-Assisted Development',
-    skills: ['AI-Assisted Coding', 'AI-Assisted Debugging', 'AI-Powered Project Development', 'Prompt Engineering Fundamentals', 'AI Code Review & Verification', 'AI Workflow Productivity', 'AI Application Concepts'],
-  },
-  {
-    title: 'Tools & Deployment',
-    skills: ['Git', 'GitHub', 'Vite', 'Vercel', 'Cloudinary'],
+    title: 'Testing, Tools & Deployment',
+    skills: ['Playwright (browser testing)', 'Git', 'GitHub', 'Vercel', 'Cloudinary', 'AI-Assisted Development'],
   },
 ]
 
@@ -57,10 +57,10 @@ export const services = [
     forWho: 'Founders and businesses with a specific tool or product idea to validate and launch.',
   },
   {
-    title: 'Website Redesign & Fixes',
-    text: 'An existing website made faster, clearer and more professional — or a stubborn bug hunted down and fixed properly.',
-    deliver: 'Redesigned pages, performance and mobile improvements, verified bug fixes.',
-    forWho: 'Businesses whose current website looks dated, loads slowly, or is losing enquiries.',
+    title: 'Android Apps — Urdu-first',
+    text: 'A complete Android app in Urdu for users who do not read English: big clear buttons, offline working, WhatsApp receipts and backup — built around your shop’s real daily work.',
+    deliver: 'Android app (Java), Urdu interface, offline data, WhatsApp/print receipts, backup and handover.',
+    forWho: 'Shops and trades — tailors, stores, services — replacing a paper register with a phone.',
   },
 ]
 

@@ -9,18 +9,18 @@
 export const site = {
   name: 'Shahid Raza',
   firstName: 'Shahid',
-  role: 'Software Developer',
-  positioning: 'Software Developer · Web Application Developer · MERN Stack Developer',
+  role: 'Full-Stack Developer',
+  positioning: 'Full-Stack Developer · React & MERN · Android (Java) · Urdu-first products',
   // PORTRAIT PHOTO — the owner's real photo belongs at this exact path:
   //   public/images/profilephoto.jpeg
   // The file does NOT exist yet. Until the owner adds it, the Portrait
   // component renders a clearly labelled designed placeholder instead.
   // Never substitute a stock photo or a fabricated face.
   photo: '/images/profilephoto.jpeg',
-  tagline: 'I build considered software for the web.',
+  tagline: 'I build complete software products — web systems, e-commerce and Urdu-first Android apps — and ship them live.',
   // One honest sentence, taken from the owner's own project description.
   intro:
-    'Software developer specializing in modern web applications, custom business software, e-commerce solutions, and digital products — built with React, JavaScript, Node.js, and MongoDB.',
+    'Full-stack developer building complete products end to end: a live school management system, an all-Urdu Android app for tailors, inventory and khata systems for real shops, e-commerce stores and browser tools — with React, JavaScript, Node.js, MongoDB and Java for Android.',
   location: null, // PLACEHOLDER — owner to supply (e.g. "Pakistan")
   availability: null, // PLACEHOLDER — owner to supply (e.g. "Available for new projects")
 
@@ -64,7 +64,7 @@ export const site = {
     text:
       'I use AI tools as a practical development assistant to write and improve code, troubleshoot technical issues, explore solutions, and accelerate software development. When project requirements are complex or deadlines are tight, I use AI assistance to work more efficiently, reduce repetitive tasks, and make progress on larger projects without compromising code quality.',
     technologies:
-      'JavaScript, React, Vite, Tailwind CSS, Node.js, Express.js, MongoDB, REST APIs, HTML, and CSS. I also have basic Python knowledge.',
+      'JavaScript, React, Vite, Tailwind CSS, Node.js, Express.js, MongoDB, REST APIs, Java for Android, HTML, and CSS. I also have basic Python knowledge.',
     uses: [
       { label: 'Code Development', text: 'Assist with writing React components, JavaScript functionality, API endpoints, and database operations.' },
       { label: 'Debugging & Problem-Solving', text: 'Investigate errors, understand root causes, explore fixes, and test solutions.' },
@@ -86,21 +86,21 @@ export const site = {
       'A distinction I keep clear: AI tools helped me build these projects — that does not make the projects themselves AI-powered. The exceptions are LearnFlow AI and the AI Personal Agent, where AI is part of the product itself.',
   },
   experienceProjects: [
+    { slug: 'educore', focus: 'Flagship — live school management system: five role panels, notice-board login, dashboard with fee/attendance graphs, full Urdu RTL, slow-internet progressive loading' },
+    { slug: 'darzi-pro', focus: 'All-Urdu Android tailor app (Java) — naap, bookings, WhatsApp parchis, hisaab, Drive backup, white-label shop builds, live web demo' },
+    { slug: 'bizflow', focus: 'Live shopping-bag inventory, POS billing and khata SaaS — catalogue, stock, udhaar ledger, cash closing' },
     { slug: 'shahid-fashion-store', focus: 'Full-stack fashion e-commerce — storefront, customer accounts, a 14-section admin panel, a server-side orders engine and Cloudinary product imagery' },
-    { slug: 'educore', focus: 'Small-school management system — student records, fees, attendance, exams and staff, with a working admin build' },
-    { slug: 'printora', focus: 'Print-on-demand e-commerce — storefront, product customisation studio and a full admin panel' },
+    { slug: 'bag-khata', focus: 'Urdu khata Android app for a bag shop — party ledgers, multi-item sales, WhatsApp parchi' },
     { slug: 'pdf-toolkit-pro', focus: 'Browser-based PDF tools — eight utilities that process files entirely on the user’s device' },
+    { slug: 'printora', focus: 'Print-on-demand e-commerce (paused) — storefront, product customisation studio and a full admin panel; demo data labelled' },
     { slug: 'ai-personal-agent', focus: 'A personal AI agent for development work — coding help, debugging, research and scheduled tasks; actively developed and tested' },
-    { slug: 'learnflow-ai', focus: 'AI-assisted learning from YouTube videos — transcripts, summaries, notes, quizzes and an assistant' },
-    { slug: 'authentication-session-security', focus: 'Authentication and session security implemented inside PRINTORA — hashing, throttling, JWT sessions and role-based access' },
   ],
 }
 
 export const navLinks = [
-  { label: 'Home', href: '/' },
+  { label: 'Projects', href: '/#work' },
   { label: 'About', href: '/#about' },
   { label: 'Skills', href: '/#skills' },
-  { label: 'Projects', href: '/#work' },
   { label: 'Services', href: '/#services' },
   { label: 'Process', href: '/#process' },
   { label: 'Contact', href: '/#contact' },

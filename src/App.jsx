@@ -8,7 +8,7 @@ import Home from './pages/Home.jsx'
 import ProjectCase from './pages/ProjectCase.jsx'
 import NotFound from './pages/NotFound.jsx'
 
-const HOME_TITLE = 'Shahid Raza — Software Developer | React, JavaScript, Node.js & MongoDB'
+const HOME_TITLE = 'Shahid Raza — Full-Stack Developer | React, MERN & Android'
 
 function Routes() {
   const path = usePath()

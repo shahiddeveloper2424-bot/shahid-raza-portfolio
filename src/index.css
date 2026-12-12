@@ -95,7 +95,7 @@ body {
   transition: filter 0.25s ease, transform 0.25s ease;
 }
 .btn-primary:hover { filter: brightness(0.9); }
-.btn-primary:active { transform: translateY(1px); }
+.btn-primary:active { transform: scale(0.97); }
 
 /* Drop cap for case-study intros */
 .dropcap::first-letter {
@@ -131,6 +131,17 @@ body {
 .lift { transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease; }
 .lift:hover { transform: translateY(-3px); }
 
+/* Project cards: a 3px lift and a soft warm shadow — nothing more. */
+.card-hover { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease; }
+.card-hover:hover { transform: translateY(-3px); border-color: rgba(158, 43, 30, 0.45); box-shadow: 0 20px 44px -26px rgba(30, 24, 17, 0.45); }
+
+/* Hero entrance — once on load, staggered by inline animation-delay. */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.enter { animation: enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
 .service-row { transition: background-color 0.25s ease; }
 .service-row:hover { background-color: rgba(30, 24, 17, 0.04); }
 
@@ -143,18 +154,17 @@ body {
 }
 .panel-in { animation: panel-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* ——— Fail-safe reveal ——— */
-.reveal { opacity: 1; transform: none; }
-.js .reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.js .reveal.in { opacity: 1; transform: none; }
+/* ——— Fail-safe reveal (classes set by useReveal) ———
+   Content is visible by default; only below-viewport elements get
+   .reveal-init, and a fallback timer reveals everything regardless. */
+.reveal { transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal-init { opacity: 0; transform: translateY(16px); }
+.reveal-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal-init { opacity: 1; transform: none; }
+  .enter { animation: none; }
   .visual-zoom .visual-inner, .lift, .service-row, .btn-primary { transition: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

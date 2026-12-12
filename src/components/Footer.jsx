@@ -45,7 +45,7 @@ export default function Footer() {
           <nav aria-label="Projects">
             <p className="folio text-muted">Projects</p>
             <ul className="mt-5 space-y-3 font-medium">
-              {projects.map((p) => (
+              {projects.filter((p) => p.tier !== 'more').map((p) => (
                 <li key={p.slug}><Link href={`/projects/${p.slug}`} className="hover:text-ink">{p.title}</Link></li>
               ))}
             </ul>
